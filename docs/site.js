@@ -20,13 +20,13 @@ if (matchMedia('(pointer:fine) and (prefers-reduced-motion:no-preference)').matc
   document.querySelector('.open').addEventListener('pointermove', e => { const x = e.clientX / innerWidth - .5; for (const p of pack) p.style.translate = `${x * -9 * p.dataset.z}px 0`; });
 }
 
-// The newest installer comes from GitHub, so the button is right after every release. While there is none it says so.
-fetch('https://api.github.com/repos/adamareberg/blood-arena-download/releases/latest').then(async res => {
-  const file = res.ok && (await res.json()).assets.find(a => /^Blood-Arena-Setup-.*\.exe$/.test(a.name)), v = file && /-(\d+\.\d+\.\d+)\.exe$/.exec(file.name)[1];
-  if (!file && !res.ok && res.status !== 404) return; // GitHub did not answer: leave the button alone
+// The page links to an installer already. If GitHub knows a newer one, the buttons take that.
+fetch('https://api.github.com/repos/adamareberg/blood-arena-download/releases/latest', { cache: 'no-cache' }).then(async res => {
+  const file = res.ok && (await res.json()).assets.find(a => /^Blood-Arena-Setup-[\d.]+\.exe$/.test(a.name));
+  if (!file) return;
+  const v = /-(\d+\.\d+\.\d+)\.exe$/.exec(file.name)[1];
   for (const b of document.querySelectorAll('.get')) {
-    const small = b.querySelector('small');
-    if (file) { b.href = file.browser_download_url; if (small) small.textContent = `Version ${v}, ${(file.size / 1e9).toFixed(1)} GB, Windows 10 and 11`; continue; }
-    b.removeAttribute('href'); b.setAttribute('aria-disabled', 'true'); b.firstChild.textContent = small ? 'Download opens soon' : 'Soon'; if (small) small.textContent = 'The Windows installer is being uploaded';
+    b.href = file.browser_download_url;
+    const small = b.querySelector('small'); if (small) small.textContent = `Version ${v}, ${(file.size / 1e9).toFixed(1)} GB, Windows 10 and 11`;
   }
 }).catch(() => {});
