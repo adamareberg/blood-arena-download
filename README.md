@@ -2,6 +2,8 @@
 
 <p align="center"><a href="https://github.com/adamareberg/blood-arena-download/releases/latest"><img src="art/download.webp" alt="Download for Windows" width="440"></a></p>
 
+<p align="center"><b><a href="https://adamareberg.github.io/blood-arena-download/">See the website</a></b></p>
+
 > [!WARNING]
 > **This is an early alpha.** You will find bugs, and heroes, numbers and pictures still change. Tell us what breaks and what feels good in [Issues](https://github.com/adamareberg/blood-arena-download/issues).
 
@@ -59,11 +61,11 @@ There are 17 in the alpha. Each has two passives, a normal attack, a right click
 
 ## Install
 
-1. Open the **[download page](https://github.com/adamareberg/blood-arena-download/releases/latest)** and click **Blood-Arena-Setup-0.2.0.exe** (1.8 GB).
+1. Open the **[download page](https://github.com/adamareberg/blood-arena-download/releases/latest)** and click **Blood-Arena-Setup-0.3.0.exe** (1.8 GB).
 2. Open the file. Windows may say "Windows protected your PC", because the game has no paid signature yet. Click **More info**, then **Run anyway**.
 3. Start the game, choose **5v5 vs bots**, and press **Start match**.
 
-You need 64-bit Windows 10 or 11 and about 4 GB of free space. New to MOBAs? Play the **Tutorial** first.
+You need 64-bit Windows 10 or 11 and about 4 GB of free space. After that the game updates itself. New to MOBAs? Play the **Tutorial** first.
 
 **Can I play with friends?** Online 5v5 is built in, but there is no public server yet. Bots, practice and the tutorial work offline and need no account.
 
@@ -84,4 +86,4 @@ You need 64-bit Windows 10 or 11 and about 4 GB of free space. New to MOBAs? Pla
 
 ---
 
-<p align="center"><sub>Blood Arena, early alpha 0.2.0. All rights reserved.<br>Effects by PVFX Foundry, Will Tice / unTied Games (Super Pixel Effects Gigapack) and SovDigital (Free Blood Splash).</sub></p>
+<p align="center"><sub>Blood Arena, early alpha 0.3.0. All rights reserved.<br>Effects by PVFX Foundry, Will Tice / unTied Games (Super Pixel Effects Gigapack) and SovDigital (Free Blood Splash).</sub></p>
