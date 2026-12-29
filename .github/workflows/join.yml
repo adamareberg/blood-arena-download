@@ -1,0 +1,26 @@
+# Joins an installer that was uploaded in pieces (scripts/upload-installer.sh in the game's project), checks it, and removes the pieces.
+name: Join the installer
+on:
+  workflow_dispatch:
+    inputs:
+      tag: { required: true }
+      file: { required: true }
+      sha256: { required: true }
+permissions: { contents: write }
+jobs:
+  join:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ inputs.tag }}
+      FILE: ${{ inputs.file }}
+      SUM: ${{ inputs.sha256 }}
+    steps:
+      - run: |
+          set -euo pipefail
+          mkdir parts && gh release download "$TAG" --pattern "$FILE.part-*" --dir parts
+          cat parts/* > "$FILE" && rm -r parts
+          echo "$SUM  $FILE" | sha256sum -c -
+          gh release upload "$TAG" "$FILE" --clobber
+          gh release view "$TAG" --json assets --jq '.assets[].name' | grep -F "$FILE.part-" | while read -r p; do gh release delete-asset "$TAG" "$p" --yes; done
